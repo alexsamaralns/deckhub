@@ -1,29 +1,87 @@
 package main
 
 import (
+	"context"
+	"fmt"
 	"log"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
 
 	"github.com/alexsamaralns/deckhub/internal/config"
+	"github.com/alexsamaralns/deckhub/internal/server"
 )
 
+const shutdownTimeout = 10 * time.Second
+
 func main() {
+	if err := run(); err != nil {
+		log.Fatalf("DeckHub failed: %v", err)
+	}
+}
+
+func run() error {
 	log.Println("Starting DeckHub...")
 
 	configPath, err := config.GetConfigPath()
 	if err != nil {
-		log.Fatalf("Failed to determine configuration path: %v", err)
+		return fmt.Errorf("failed to determine configuration path: %w", err)
 	}
 
 	settings, err := config.Load(configPath)
 	if err != nil {
-		log.Fatalf("Failed to load configuration: %v", err)
+		return fmt.Errorf("failed to load configuration: %w", err)
 	}
 
 	log.Printf("Configuration loaded from: %s", configPath)
-	log.Printf("Configuration version: %d", settings.Version)
-	log.Printf("Language: %s", settings.General.Language)
-	log.Printf("Theme: %s", settings.General.Theme)
-	log.Printf("Server port: %d", settings.Server.Port)
 
-	log.Println("DeckHub initialized successfully.")
+	router := server.NewRouter()
+	httpServer := server.New(settings.Server.Port, router)
+
+	signalContext, stop := signal.NotifyContext(
+		context.Background(),
+		os.Interrupt,
+		syscall.SIGTERM,
+	)
+
+	defer stop()
+
+	serverErrors := make(chan error, 1)
+
+	go func() {
+		log.Printf("Starting HTTP server at http://%s", httpServer.Address())
+		serverErrors <- httpServer.Start()
+	}()
+
+	select {
+	case err := <-serverErrors:
+		return err
+
+	case <-signalContext.Done():
+		log.Println("Shutdown signal received.")
+	}
+
+	stop()
+
+	shutdownContext, cancel := context.WithTimeout(
+		context.Background(),
+		shutdownTimeout,
+	)
+
+	defer cancel()
+
+	log.Println("Shutting down HTTP server...")
+
+	if err := httpServer.Shutdown(shutdownContext); err != nil {
+		return fmt.Errorf("failed to shut down HTTP server: %w", err)
+	}
+
+	if err := <-serverErrors; err != nil {
+		return fmt.Errorf("HTTP server failed: %w", err)
+	}
+
+	log.Println("DeckHub stopped successfully.")
+
+	return nil
 }
