@@ -1,0 +1,52 @@
+{
+  "common": {
+    "settings": "Settings",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "close": "Close",
+    "back": "Back",
+    "loading": "Loading..."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "applications": "Applications"
+  },
+  "connection": {
+    "online": "Online",
+    "offline": "Offline",
+    "connecting": "Connecting...",
+    "connected": "Computer connected",
+    "disconnected": "Computer disconnected"
+  },
+  "applications": {
+    "open": "Open application",
+    "close": "Close application",
+    "running": "Running",
+    "stopped": "Closed",
+    "empty": "No applications found",
+    "sortAlphabetical": "Alphabetical order",
+    "sortCustom": "Custom order",
+    "confirmClose": {
+      "title": "Close application?",
+      "description": "Do you want to close {{name}}?",
+      "warning": "Make sure your documents have been saved."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "language": "Language",
+    "theme": "Theme",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "errors": {
+    "INTERNAL_SERVER_ERROR": "An internal error occurred.",
+    "CONNECTION_FAILED": "Unable to connect to DeckHub.",
+    "UNKNOWN_ERROR": "An unexpected error occurred."
+  }
+}

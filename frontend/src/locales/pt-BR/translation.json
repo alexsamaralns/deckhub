@@ -1,0 +1,52 @@
+{
+  "common": {
+    "settings": "Configurações",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "save": "Salvar",
+    "close": "Fechar",
+    "back": "Voltar",
+    "loading": "Carregando..."
+  },
+  "dashboard": {
+    "title": "Painel",
+    "applications": "Aplicativos"
+  },
+  "connection": {
+    "online": "Online",
+    "offline": "Offline",
+    "connecting": "Conectando...",
+    "connected": "Computador conectado",
+    "disconnected": "Computador desconectado"
+  },
+  "applications": {
+    "open": "Abrir aplicativo",
+    "close": "Fechar aplicativo",
+    "running": "Em execução",
+    "stopped": "Fechado",
+    "empty": "Nenhum aplicativo encontrado",
+    "sortAlphabetical": "Ordem alfabética",
+    "sortCustom": "Ordem personalizada",
+    "confirmClose": {
+      "title": "Fechar aplicativo?",
+      "description": "Deseja fechar o aplicativo {{name}}?",
+      "warning": "Certifique-se de que seus documentos foram salvos."
+    }
+  },
+  "settings": {
+    "title": "Configurações",
+    "general": "Geral",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themes": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Escuro"
+    }
+  },
+  "errors": {
+    "INTERNAL_SERVER_ERROR": "Ocorreu um erro interno.",
+    "CONNECTION_FAILED": "Não foi possível conectar ao DeckHub.",
+    "UNKNOWN_ERROR": "Ocorreu um erro inesperado."
+  }
+}
