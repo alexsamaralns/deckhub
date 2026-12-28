@@ -9,7 +9,9 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/alexsamaralns/deckhub/internal/applications"
 	"github.com/alexsamaralns/deckhub/internal/config"
+	"github.com/alexsamaralns/deckhub/internal/platform"
 	"github.com/alexsamaralns/deckhub/internal/server"
 )
 
@@ -36,7 +38,12 @@ func run() error {
 
 	log.Printf("Configuration loaded from: %s", configPath)
 
-	router := server.NewRouter()
+	catalog := applications.NewCachedCatalog(platform.NewCatalog(), 30*time.Second)
+	iconResolver, err := platform.NewIconResolver(context.Background())
+	if err != nil {
+		return fmt.Errorf("initialize icon resolver: %w", err)
+	}
+	router := server.NewRouter(catalog, iconResolver)
 	httpServer := server.New(settings.Server.Port, router)
 
 	signalContext, stop := signal.NotifyContext(
