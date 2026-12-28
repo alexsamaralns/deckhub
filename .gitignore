@@ -1,0 +1,41 @@
+# Compiled binaries
+/bin/
+/dist/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Go test and coverage files
+*.test
+*.out
+coverage/
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Frontend dependencies and build
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Runtime files
+config.json
+logs/
+*.log
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
