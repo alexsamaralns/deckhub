@@ -12,7 +12,7 @@ func DefaultConfig() Config {
 			MinimizeToTray: true,
 		},
 		Server: ServerConfig{
-			Port: 8080,
+			Port: 28467,
 		},
 		Applications: ApplicationsConfig{
 			SortMode:             "alphabetical",
