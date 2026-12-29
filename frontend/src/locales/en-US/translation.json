@@ -31,7 +31,15 @@
       "title": "Close application?",
       "description": "Do you want to close {{name}}?",
       "warning": "Make sure your documents have been saved."
-    }
+    },
+    "search": "Search applications",
+    "refresh": "Refresh applications",
+    "retry": "Try again",
+    "noResults": "No applications match your search.",
+    "loadError": "Unable to refresh applications.",
+    "count_zero": "No applications",
+    "count_one": "{{count}} application",
+    "count_other": "{{count}} applications"
   },
   "settings": {
     "title": "Settings",

@@ -31,7 +31,15 @@
       "title": "¿Cerrar aplicación?",
       "description": "¿Desea cerrar la aplicación {{name}}?",
       "warning": "Asegúrese de haber guardado sus documentos."
-    }
+    },
+    "search": "Buscar aplicaciones",
+    "refresh": "Actualizar aplicaciones",
+    "retry": "Intentar de nuevo",
+    "noResults": "Ninguna aplicación coincide con la búsqueda.",
+    "loadError": "No se pudieron actualizar las aplicaciones.",
+    "count_zero": "Ninguna aplicación",
+    "count_one": "{{count}} aplicación",
+    "count_other": "{{count}} aplicaciones"
   },
   "settings": {
     "title": "Configuración",

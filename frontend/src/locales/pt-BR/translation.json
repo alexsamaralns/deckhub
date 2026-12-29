@@ -31,7 +31,15 @@
       "title": "Fechar aplicativo?",
       "description": "Deseja fechar o aplicativo {{name}}?",
       "warning": "Certifique-se de que seus documentos foram salvos."
-    }
+    },
+    "search": "Buscar aplicativos",
+    "refresh": "Atualizar aplicativos",
+    "retry": "Tentar novamente",
+    "noResults": "Nenhum aplicativo corresponde à pesquisa.",
+    "loadError": "Não foi possível atualizar os aplicativos.",
+    "count_zero": "Nenhum aplicativo",
+    "count_one": "{{count}} aplicativo",
+    "count_other": "{{count}} aplicativos"
   },
   "settings": {
     "title": "Configurações",
